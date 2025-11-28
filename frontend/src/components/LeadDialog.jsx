@@ -143,7 +143,7 @@ export default function LeadDialog({ open, onClose, onSuccess }) {
                 <SelectValue placeholder="Select a Lead Follower" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">Unassigned</SelectItem>
+                <SelectItem value="unassigned">Unassigned</SelectItem>
                 {followers.map((follower) => (
                   <SelectItem key={follower.id} value={follower.id}>
                     {follower.name} ({follower.email})
