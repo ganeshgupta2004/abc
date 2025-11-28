@@ -276,8 +276,13 @@ async def create_lead(lead_data: LeadCreate, current_user: User = Depends(get_cu
         if assigned_user:
             assigned_to_name = assigned_user['name']
     
+    # Handle unassigned case
+    lead_dict = lead_data.model_dump()
+    if lead_dict.get('assigned_to') == "unassigned":
+        lead_dict['assigned_to'] = None
+    
     lead = Lead(
-        **lead_data.model_dump(),
+        **lead_dict,
         assigned_to_name=assigned_to_name,
         created_by=current_user.id,
         created_by_name=current_user.name
