@@ -271,7 +271,7 @@ async def create_lead(lead_data: LeadCreate, current_user: User = Depends(get_cu
     
     # Get assigned user name if assigned
     assigned_to_name = None
-    if lead_data.assigned_to:
+    if lead_data.assigned_to and lead_data.assigned_to != "unassigned":
         assigned_user = await db.users.find_one({"id": lead_data.assigned_to}, {"_id": 0})
         if assigned_user:
             assigned_to_name = assigned_user['name']
