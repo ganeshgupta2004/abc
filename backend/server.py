@@ -392,9 +392,15 @@ async def update_lead(lead_id: str, update_data: LeadUpdate, current_user: User 
         update_dict['notes'] = update_data.notes
     
     if update_data.assigned_to is not None and update_data.assigned_to != lead.get('assigned_to'):
-        # Get new assigned user name
-        assigned_user = await db.users.find_one({"id": update_data.assigned_to}, {"_id": 0})
-        assigned_to_name = assigned_user['name'] if assigned_user else None
+        # Handle unassigned case
+        if update_data.assigned_to == "unassigned":
+            assigned_user = None
+            assigned_to_name = None
+            update_data.assigned_to = None
+        else:
+            # Get new assigned user name
+            assigned_user = await db.users.find_one({"id": update_data.assigned_to}, {"_id": 0})
+            assigned_to_name = assigned_user['name'] if assigned_user else None
         
         activity = LeadActivity(
             lead_id=lead_id,
